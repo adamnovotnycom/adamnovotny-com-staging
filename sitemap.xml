@@ -6,7 +6,7 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://adamnovotnycom.github.io/adamnovotny-com-staging/</loc>
-<lastmod>2026-12-05T15:15:03-00:00</lastmod>
+<lastmod>2026-12-05T17:18:35-00:00</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
@@ -145,6 +145,13 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
+<loc>https://adamnovotnycom.github.io/adamnovotny-com-staging/blog/prague-metropolitan-plan.html</loc>
+<lastmod>2026-12-05T00:00:00+00:00</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
 <loc>https://adamnovotnycom.github.io/adamnovotny-com-staging/blog/serverless-web-apps-with-firebase-and-aws-lambda.html</loc>
 <lastmod>2018-09-09T00:00:00+00:00</lastmod>
 <changefreq>weekly</changefreq>
@@ -167,42 +174,49 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://adamnovotnycom.github.io/adamnovotny-com-staging/categories.html</loc>
-<lastmod>2026-12-05T15:15:03-00:00</lastmod>
+<lastmod>2026-12-05T17:18:35-00:00</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
 
 <url>
 <loc>https://adamnovotnycom.github.io/adamnovotny-com-staging/category/finance.html</loc>
-<lastmod>2026-12-05T15:15:03-00:00</lastmod>
+<lastmod>2026-12-05T17:18:35-00:00</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
 
 <url>
 <loc>https://adamnovotnycom.github.io/adamnovotny-com-staging/category/machine-learning.html</loc>
-<lastmod>2026-12-05T15:15:03-00:00</lastmod>
+<lastmod>2026-12-05T17:18:35-00:00</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
 
 <url>
 <loc>https://adamnovotnycom.github.io/adamnovotny-com-staging/category/random.html</loc>
-<lastmod>2026-12-05T15:15:03-00:00</lastmod>
+<lastmod>2026-12-05T17:18:35-00:00</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.8</priority>
+</url>
+
+<url>
+<loc>https://adamnovotnycom.github.io/adamnovotny-com-staging/category/urban-planning.html</loc>
+<lastmod>2026-12-05T17:18:35-00:00</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
 
 <url>
 <loc>https://adamnovotnycom.github.io/adamnovotny-com-staging/pages/future-books.html</loc>
-<lastmod>2026-12-05T15:15:03-00:00</lastmod>
+<lastmod>2026-12-05T17:18:35-00:00</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.6</priority>
 </url>
 
 <url>
 <loc>https://adamnovotnycom.github.io/adamnovotny-com-staging/robots.txt</loc>
-<lastmod>2026-12-05T15:15:03-00:00</lastmod>
+<lastmod>2026-12-05T17:18:35-00:00</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
