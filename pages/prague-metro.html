@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="60sekundový 3D přehled Metropolitního plánu Prahy / A 60-second 3D overview of Prague's Metropolitan Plan.">
+  <meta name="description" content="90sekundový 3D přehled Metropolitního plánu Prahy / A 90-second 3D overview of Prague's Metropolitan Plan.">
   <meta name="status" content="skip">
   <meta name="robots" content="noindex, nofollow">
   <title>Praha 2050 / Prague 2050 — Metropolitní plán / Metropolitan Plan</title>
@@ -15,8 +15,9 @@
     button,input { font:inherit; }
     button:focus-visible,input:focus-visible,a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
     #scene,#scene canvas,.wash { position:fixed; inset:0; width:100%; height:100%; }
+    #scene { z-index:0; }
     #scene canvas { display:block; }
-    .wash { pointer-events:none; background:radial-gradient(circle at 58% 43%,transparent 34%,rgba(1,7,9,.2) 68%,rgba(1,7,9,.76) 100%); }
+    .wash { z-index:2; pointer-events:none; background:radial-gradient(circle at 58% 43%,transparent 34%,rgba(1,7,9,.2) 68%,rgba(1,7,9,.76) 100%); }
     .topbar { position:fixed; z-index:3; top:0; left:0; width:100%; display:flex; align-items:flex-start; justify-content:space-between; padding:clamp(14px,2.2vw,30px); pointer-events:none; }
     .brand { font-size:9px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
     .brand span { display:block; margin-top:5px; color:var(--muted); font-weight:550; letter-spacing:.08em; text-transform:none; }
@@ -71,7 +72,7 @@
     <div id="scene" aria-hidden="true"></div><div class="wash" aria-hidden="true"></div>
     <header class="topbar">
       <div class="brand">Praha 2050 / Prague 2050<span>Metropolitní plán / Metropolitan Plan</span></div>
-      <div class="count"><span id="seconds">00</span><small> / 60 s</small></div>
+      <div class="count"><span id="seconds">00</span><small> / 90 s</small></div>
     </header>
     <section class="story" aria-live="polite"><div class="chapter" id="chapter">
       <p class="eyebrow" id="eyebrow">01 — Celá Praha / All Prague</p>
@@ -86,7 +87,7 @@
     </ul>
     <div class="controls" aria-label="Ovládání animace / Animation controls">
       <button class="control" id="play" type="button" aria-pressed="false">Pozastavit<span class="en">Pause</span></button>
-      <div class="progress-wrap"><label class="progress-labels" for="timeline"><span>PŘEHLED / OVERVIEW</span><span>60 SEKUND / SECONDS</span></label><input id="timeline" type="range" min="0" max="60" step="0.05" value="0" aria-label="Časová osa přehledu / Overview timeline"></div>
+      <div class="progress-wrap"><label class="progress-labels" for="timeline"><span>PŘEHLED / OVERVIEW</span><span>90 SEKUND / SECONDS</span></label><input id="timeline" type="range" min="0" max="90" step="0.05" value="0" aria-label="Časová osa přehledu / Overview timeline"></div>
       <button class="control" id="about" type="button" aria-expanded="false">O datech<span class="en">About data</span></button>
     </div>
     <div class="credit">databáze / data base © IPR Praha · CC BY 4.0</div>
@@ -115,7 +116,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <script>
   (() => {
     'use strict';
-    const DURATION=60, reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DURATION=90, reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cityData=JSON.parse(document.querySelector('#city-data').textContent);
     const planData=JSON.parse(document.querySelector('#plan-data').textContent);
     const agreementData=JSON.parse(document.querySelector('#agreement-data').textContent);
@@ -130,18 +131,22 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     };
     const chapters=[
       {at:0,layer:'city',site:null,eye:'01 — Celá Praha / All Prague',cs:'57 městských částí.<br>Jeden plán.',en:'57 city districts.<br>One plan.',csLead:'Přesná hranice celého města podle otevřených dat IPR Praha.',enLead:'The complete, exact city boundary from IPR Prague open data.',height:108},
-      {at:8,layer:'transform',site:'bubny',eye:'02 — Bubny–Zátory',cs:'Z kolejiště<br>městská čtvrť.',en:'From rail yard<br>to city district.',csLead:'Návrh mění velký brownfield uvnitř města na smíšenou čtvrť napojenou na stávající Prahu.',enLead:'The draft turns a major inner-city brownfield into a mixed district connected to existing Prague.',height:32},
-      {at:18,layer:'transform',site:'zizkov',eye:'03 — Žižkov / Žižkov',cs:'Město místo<br>nevyužité dráhy.',en:'City in place of<br>underused railway land.',csLead:'Nákladové nádraží Žižkov je jednou z největších transformačních lokalit, pro které plán stanovuje nový charakter.',enLead:'Žižkov Freight Station is one of the largest transformation sites where the plan defines a new character.',height:31},
-      {at:28,layer:'transform',site:'bohdalec',eye:'04 — Bohdalec–Slatiny–Strašnice',cs:'Nové vazby přes<br>průmyslové území.',en:'New links across<br>industrial land.',csLead:'Rozsáhlé transformační plochy mají spojit dnes roztříštěné území a umožnit městskou zástavbu.',enLead:'Large transformation areas can reconnect fragmented land and enable urban development.',height:34},
-      {at:38,layer:'develop',site:'pisnice',eye:'05 — Písnice / Písnice',cs:'Metro D mění<br>jih města.',en:'Metro D reshapes<br>the city’s south.',csLead:'Plán upravuje Písnici kolem budoucího depa metra D a vymezuje zde rozvojové i transformační plochy.',enLead:'The plan adjusts Písnice around the future Metro D depot, defining development and transformation areas.',height:38},
-      {at:47,layer:'develop',site:'letnany',eye:'06 — Letňany / Letňany',cs:'Výstavba u<br>nového terminálu.',en:'Growth around<br>a new terminal.',csLead:'U budoucí vysokorychlostní stanice Praha sever návrh připravuje rozsáhlou výstavbu.',enLead:'The draft prepares substantial development around the future Prague North high-speed rail station.',height:37},
-      {at:55,layer:'agreement',site:null,eye:'07 — Jasnější pravidla / Clearer rules',cs:'Snazší povolování.<br>Férovější dohoda.',en:'Easier permitting.<br>Fairer agreements.',csLead:'Jednodušší výpočet kapacity a závazné plánovací smlouvy dávají stavebníkům i městu předvídatelnější pravidla.',enLead:'Simpler capacity calculations and binding planning agreements give builders and the city more predictable rules.',height:112}
+      {at:12,layer:'transform',site:'bubny',eye:'02 — Bubny–Zátory',cs:'Z kolejiště<br>městská čtvrť.',en:'From rail yard<br>to city district.',csLead:'Návrh mění velký brownfield uvnitř města na smíšenou čtvrť napojenou na stávající Prahu.',enLead:'The draft turns a major inner-city brownfield into a mixed district connected to existing Prague.',height:32},
+      {at:26,layer:'transform',site:'zizkov',eye:'03 — Žižkov / Žižkov',cs:'Město místo<br>nevyužité dráhy.',en:'City in place of<br>underused railway land.',csLead:'Nákladové nádraží Žižkov je jednou z největších transformačních lokalit, pro které plán stanovuje nový charakter.',enLead:'Žižkov Freight Station is one of the largest transformation sites where the plan defines a new character.',height:31},
+      {at:40,layer:'transform',site:'bohdalec',eye:'04 — Bohdalec–Slatiny–Strašnice',cs:'Nové vazby přes<br>průmyslové území.',en:'New links across<br>industrial land.',csLead:'Rozsáhlé transformační plochy mají spojit dnes roztříštěné území a umožnit městskou zástavbu.',enLead:'Large transformation areas can reconnect fragmented land and enable urban development.',height:34},
+      {at:54,layer:'develop',site:'pisnice',eye:'05 — Písnice / Písnice',cs:'Metro D mění<br>jih města.',en:'Metro D reshapes<br>the city’s south.',csLead:'Plán upravuje Písnici kolem budoucího depa metra D a vymezuje zde rozvojové i transformační plochy.',enLead:'The plan adjusts Písnice around the future Metro D depot, defining development and transformation areas.',height:38},
+      {at:68,layer:'develop',site:'letnany',eye:'06 — Letňany / Letňany',cs:'Výstavba u<br>nového terminálu.',en:'Growth around<br>a new terminal.',csLead:'U budoucí vysokorychlostní stanice Praha sever návrh připravuje rozsáhlou výstavbu.',enLead:'The draft prepares substantial development around the future Prague North high-speed rail station.',height:37},
+      {at:80,layer:'agreement',site:null,eye:'07 — Jasnější pravidla / Clearer rules',cs:'Snazší povolování.<br>Férovější dohoda.',en:'Easier permitting.<br>Fairer agreements.',csLead:'Jednodušší výpočet kapacity a závazné plánovací smlouvy dávají stavebníkům i městu předvídatelnější pravidla.',enLead:'Simpler capacity calculations and binding planning agreements give builders and the city more predictable rules.',height:112}
     ];
     const ui={scene:document.querySelector('#scene'),seconds:document.querySelector('#seconds'),play:document.querySelector('#play'),timeline:document.querySelector('#timeline'),about:document.querySelector('#about'),info:document.querySelector('#info'),close:document.querySelector('#close'),chapter:document.querySelector('#chapter'),eyebrow:document.querySelector('#eyebrow'),headline:document.querySelector('#headline'),lede:document.querySelector('#lede'),legend:[...document.querySelectorAll('.legend li')]};
-    let renderer;
-    try { renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'}); }
-    catch(error) { ui.scene.innerHTML='<div class="webgl-error"><p>WebGL není dostupný, 3D mapu nelze zobrazit.<br>WebGL is unavailable, so the 3D map cannot be rendered.</p></div>'; return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.6)); renderer.setSize(innerWidth,innerHeight); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.08; renderer.setClearColor(0x081115,1); ui.scene.appendChild(renderer.domElement);
+    const isMobile=matchMedia('(max-width:760px)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    const fallbackCanvas=document.createElement('canvas'),fallbackContext=fallbackCanvas.getContext('2d');
+    fallbackCanvas.className='map-fallback';fallbackCanvas.setAttribute('aria-hidden','true');fallbackCanvas.style.zIndex='0';ui.scene.appendChild(fallbackCanvas);
+    const renderPixelRatio=()=>Math.min(devicePixelRatio||1,isMobile?1:1.5);
+    let renderer=null;
+    try { renderer=new THREE.WebGLRenderer({antialias:!isMobile,alpha:true,powerPreference:isMobile?'low-power':'high-performance'}); }
+    catch(error) { console.warn('WebGL unavailable; using the exact 2D map fallback.',error); }
+    if(renderer){renderer.setPixelRatio(renderPixelRatio());renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.setClearColor(0x081115,0);renderer.domElement.style.zIndex='1';ui.scene.appendChild(renderer.domElement);renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();renderer.domElement.style.opacity='0';});renderer.domElement.addEventListener('webglcontextrestored',()=>{renderer.domElement.style.opacity='1';});}
     const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x081115,.009);
     const camera=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.1,400);
     scene.add(new THREE.HemisphereLight(0xd9eeea,0x101a1e,2)); const sun=new THREE.DirectionalLight(0xfff2da,2.8); sun.position.set(-35,80,22); scene.add(sun);
@@ -155,7 +160,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       develop:new THREE.MeshStandardMaterial({color:0xe8ff70,roughness:.75,transparent:true,opacity:.12,depthWrite:false,side:THREE.DoubleSide,emissive:0x35400d,emissiveIntensity:.4}),
       agreement:new THREE.LineBasicMaterial({color:0x65d7e8,transparent:true,opacity:.16,depthTest:false})
     };
-    const cityGroup=new THREE.Group(), planGroup=new THREE.Group(), agreementGroup=new THREE.Group(), labelGroup=new THREE.Group(); map.add(cityGroup,planGroup,agreementGroup,labelGroup);
+    const cityGroup=new THREE.Group(),planGroup=new THREE.Group(),agreementGroup=new THREE.Group(),labelGroup=new THREE.Group(),markerGroup=new THREE.Group();map.add(cityGroup,planGroup,agreementGroup,labelGroup,markerGroup);
 
     function polygons(geometry) { return geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates; }
     function ringPoints(ring) { const points=ring.slice(0,-1).map(project); return points.length>2?points:[]; }
@@ -174,9 +179,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     cityData.features.forEach((feature,index)=>{addPolygonFeature(feature,cityGroup,materials.district[index%materials.district.length],0);addOutlineFeature(feature,cityGroup,materials.edge,.025);});
     planData.features.forEach(feature=>{const site=SITE_BY_LOCALITY[feature.properties.lokalita],type=feature.properties.stabilita===3?'develop':'transform';addPolygonFeature(feature,planGroup,materials[type],.08,{site,type});});
     agreementData.features.forEach(feature=>addOutlineFeature(feature,agreementGroup,materials.agreement,.3,{site:SITE_BY_AGREEMENT[feature.properties.id],type:'agreement'}));
-    Object.entries(sites).forEach(([key,site])=>{const p=project([site.lon,site.lat]);const label=makeLabel(site.label);label.position.set(p.x,2.4,p.y);label.userData.site=key;labelGroup.add(label);});
+    Object.entries(sites).forEach(([key,site])=>{const p=project([site.lon,site.lat]);const label=makeLabel(site.label);label.position.set(p.x,2.4,p.y);label.userData.site=key;labelGroup.add(label);const marker=new THREE.Group();marker.position.set(p.x,.45,p.y);marker.userData.site=key;const ring=new THREE.Mesh(new THREE.RingGeometry(.7,1.05,48),new THREE.MeshBasicMaterial({color:0xe8ff70,transparent:true,opacity:0,depthTest:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.renderOrder=20;const dot=new THREE.Mesh(new THREE.CircleGeometry(.22,32),new THREE.MeshBasicMaterial({color:0xf4f2ec,transparent:true,opacity:0,depthTest:false,side:THREE.DoubleSide}));dot.rotation.x=-Math.PI/2;dot.position.y=.02;dot.renderOrder=21;marker.add(ring,dot);marker.visible=false;markerGroup.add(marker);});
 
     function makeLabel(text) { const canvas=document.createElement('canvas');canvas.width=520;canvas.height=94;const c=canvas.getContext('2d');c.textAlign='center';c.fillStyle='#f4f2ec';c.shadowColor='#000';c.shadowBlur=8;const rows=text.split('\n');c.font='800 18px sans-serif';c.fillText(rows[0],260,34);c.fillStyle='#b7c2c3';c.font='650 14px sans-serif';c.fillText(rows[1],260,61);const material=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(canvas),transparent:true,depthTest:false,opacity:0});const sprite=new THREE.Sprite(material);sprite.scale.set(17,3.07,1);return sprite; }
+    const fallbackPoints=[];cityData.features.forEach(feature=>polygons(feature.geometry).forEach(polygon=>polygon.forEach(ring=>ring.forEach(point=>fallbackPoints.push(project(point))))));
+    const fallbackBounds=fallbackPoints.reduce((bounds,point)=>({minX:Math.min(bounds.minX,point.x),maxX:Math.max(bounds.maxX,point.x),minY:Math.min(bounds.minY,point.y),maxY:Math.max(bounds.maxY,point.y)}),{minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity});
+    function fallbackLayout(){const width=innerWidth,height=innerHeight,padding=Math.max(28,Math.min(width,height)*.08),scale=Math.min((width-padding*2)/(fallbackBounds.maxX-fallbackBounds.minX),(height-padding*2)/(fallbackBounds.maxY-fallbackBounds.minY));return{width,height,scale,offsetX:(width-(fallbackBounds.maxX-fallbackBounds.minX)*scale)/2,offsetY:(height-(fallbackBounds.maxY-fallbackBounds.minY)*scale)/2};}
+    function fallbackPoint(point,layout){const projected=project(point);return[layout.offsetX+(projected.x-fallbackBounds.minX)*layout.scale,layout.height-layout.offsetY-(projected.y-fallbackBounds.minY)*layout.scale];}
+    function traceFallback(feature,layout){polygons(feature.geometry).forEach(polygon=>{fallbackContext.beginPath();polygon.forEach(ring=>{ring.forEach((point,index)=>{const [x,y]=fallbackPoint(point,layout);index?fallbackContext.lineTo(x,y):fallbackContext.moveTo(x,y);});fallbackContext.closePath();});fallbackContext.fill('evenodd');fallbackContext.stroke();});}
+    function drawFallback(data){if(!fallbackContext)return;const ratio=renderPixelRatio(),layout=fallbackLayout();fallbackCanvas.width=Math.round(layout.width*ratio);fallbackCanvas.height=Math.round(layout.height*ratio);fallbackContext.setTransform(ratio,0,0,ratio,0,0);fallbackContext.clearRect(0,0,layout.width,layout.height);fallbackContext.lineJoin='round';fallbackContext.fillStyle='#26383d';fallbackContext.strokeStyle='rgba(174,192,192,.34)';fallbackContext.lineWidth=.65;cityData.features.forEach(feature=>traceFallback(feature,layout));fallbackContext.fillStyle='rgba(255,159,104,.08)';fallbackContext.strokeStyle='rgba(255,159,104,.24)';fallbackContext.lineWidth=.8;planData.features.forEach(feature=>traceFallback(feature,layout));if(data.site){fallbackContext.fillStyle=data.layer==='develop'?'rgba(232,255,112,.7)':'rgba(255,159,104,.72)';fallbackContext.strokeStyle=data.layer==='develop'?'#e8ff70':'#ffb083';fallbackContext.lineWidth=2;planData.features.filter(feature=>SITE_BY_LOCALITY[feature.properties.lokalita]===data.site).forEach(feature=>traceFallback(feature,layout));fallbackContext.fillStyle='transparent';fallbackContext.strokeStyle='#65d7e8';fallbackContext.lineWidth=2;agreementData.features.filter(feature=>SITE_BY_AGREEMENT[feature.properties.id]===data.site).forEach(feature=>traceFallback(feature,layout));const [x,y]=fallbackPoint([sites[data.site].lon,sites[data.site].lat],layout);fallbackContext.beginPath();fallbackContext.arc(x,y,9,0,Math.PI*2);fallbackContext.strokeStyle='#f4f2ec';fallbackContext.lineWidth=2.5;fallbackContext.stroke();fallbackContext.beginPath();fallbackContext.arc(x,y,15,0,Math.PI*2);fallbackContext.strokeStyle='rgba(232,255,112,.65)';fallbackContext.lineWidth=1.5;fallbackContext.stroke();}else if(data.layer==='agreement'){fallbackContext.fillStyle='transparent';fallbackContext.strokeStyle='#65d7e8';fallbackContext.lineWidth=2;agreementData.features.forEach(feature=>traceFallback(feature,layout));}}
     function chapterAt(time) { let index=0;for(let i=1;i<chapters.length;i++)if(time>=chapters[i].at)index=i;return index; }
     function cameraAt(time) {
       const index=chapterAt(time),a=chapters[index],b=chapters[Math.min(index+1,chapters.length-1)],span=Math.max(1,b.at-a.at),t=index===chapters.length-1?0:smoothstep((time-a.at)/span);
@@ -187,6 +198,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     let current=-1;
     function updateChapter(time) {
       const index=chapterAt(time);if(index===current)return;current=index;const data=chapters[index];ui.chapter.classList.add('changing');
+      drawFallback(data);
       setTimeout(()=>{ui.eyebrow.textContent=data.eye;ui.headline.innerHTML=`${data.cs}<span class="en">${data.en}</span>`;ui.lede.innerHTML=`${data.csLead}<span class="en">${data.enLead}</span>`;ui.legend.forEach(item=>item.classList.toggle('active',item.dataset.layer===data.layer));ui.chapter.classList.remove('changing');},reduceMotion?0:160);
     }
     function updateLayers(time) {
@@ -195,14 +207,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       planGroup.children.forEach(mesh=>{const active=data.site===mesh.userData.site;mesh.material.opacity=active?.62*pulse:.045;mesh.position.y=active?.2:.08;});
       agreementGroup.children.forEach(line=>{const active=data.layer==='agreement'||data.site===line.userData.site;line.material.opacity=active?.82*pulse:.08;});
       labelGroup.children.forEach(label=>{const active=data.site===label.userData.site;label.material.opacity=active?1:0;label.scale.set(active?17:14,active?3.07:2.53,1);});
+      markerGroup.children.forEach(marker=>{const active=data.site===marker.userData.site;marker.visible=active;if(active){const scale=1+(.22*Math.sin(time*3));marker.scale.setScalar(scale);marker.children[0].material.opacity=.92;marker.children[1].material.opacity=1;}});
     }
-    let elapsed=reduceMotion?55:0,playing=!reduceMotion,last=performance.now(),dragging=false;
+    let elapsed=reduceMotion?80:0,playing=!reduceMotion,last=performance.now(),dragging=false;
     function update(time){cameraAt(time);updateChapter(time);updateLayers(time);ui.seconds.textContent=String(Math.floor(time)).padStart(2,'0');if(!dragging)ui.timeline.value=time;ui.timeline.style.setProperty('--progress',`${time/DURATION*100}%`);}
-    function animate(now){requestAnimationFrame(animate);const delta=Math.min((now-last)/1000,.1);last=now;if(playing){elapsed+=delta;if(elapsed>=DURATION){elapsed=DURATION;setPlaying(false);}}update(elapsed);renderer.render(scene,camera);}
+    function animate(now){requestAnimationFrame(animate);const delta=Math.min((now-last)/1000,.1);last=now;if(playing){elapsed+=delta;if(elapsed>=DURATION){elapsed=DURATION;setPlaying(false);}}update(elapsed);if(renderer)renderer.render(scene,camera);}
     function setPlaying(value){playing=value;ui.play.setAttribute('aria-pressed',String(!value));ui.play.innerHTML=value?'Pozastavit<span class="en">Pause</span>':elapsed>=DURATION?'Znovu<span class="en">Restart</span>':'Přehrát<span class="en">Play</span>';}
     function toggleInfo(open){ui.info.classList.toggle('open',open);ui.info.setAttribute('aria-hidden',String(!open));ui.about.setAttribute('aria-expanded',String(open));if(open){setPlaying(false);ui.close.focus();}else ui.about.focus();}
     function lerp(a,b,t){return a+(b-a)*t;} function smoothstep(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
-    ui.play.addEventListener('click',()=>{if(elapsed>=DURATION)elapsed=0;setPlaying(!playing);});ui.timeline.addEventListener('pointerdown',()=>dragging=true);addEventListener('pointerup',()=>dragging=false);ui.timeline.addEventListener('input',()=>{elapsed=Number(ui.timeline.value);update(elapsed);});ui.about.addEventListener('click',()=>toggleInfo(true));ui.close.addEventListener('click',()=>toggleInfo(false));ui.info.addEventListener('click',event=>{if(event.target===ui.info)toggleInfo(false);});addEventListener('keydown',event=>{if(event.key==='Escape'&&ui.info.classList.contains('open'))toggleInfo(false);if(event.code==='Space'&&!ui.info.classList.contains('open')&&event.target.tagName!=='INPUT'){event.preventDefault();ui.play.click();}});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));});document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)setPlaying(false);});
+    ui.play.addEventListener('click',()=>{if(elapsed>=DURATION)elapsed=0;setPlaying(!playing);});ui.timeline.addEventListener('pointerdown',()=>dragging=true);addEventListener('pointerup',()=>dragging=false);ui.timeline.addEventListener('input',()=>{elapsed=Number(ui.timeline.value);update(elapsed);});ui.about.addEventListener('click',()=>toggleInfo(true));ui.close.addEventListener('click',()=>toggleInfo(false));ui.info.addEventListener('click',event=>{if(event.target===ui.info)toggleInfo(false);});addEventListener('keydown',event=>{if(event.key==='Escape'&&ui.info.classList.contains('open'))toggleInfo(false);if(event.code==='Space'&&!ui.info.classList.contains('open')&&event.target.tagName!=='INPUT'){event.preventDefault();ui.play.click();}});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(renderer){renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(renderPixelRatio());}drawFallback(chapters[chapterAt(elapsed)]);});document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)setPlaying(false);});
     update(elapsed);setPlaying(playing);requestAnimationFrame(animate);
   })();
   </script>
