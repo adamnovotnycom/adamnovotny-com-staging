@@ -6,7 +6,7 @@
   loading="eager"
   allowfullscreen&gt;
 &lt;/iframe&gt;
-&lt;/p&gt;</description><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Novotny</dc:creator><pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate><guid>tag:adamnovotnycom.github.io,2026-12-05:/adamnovotny-com-staging/blog/prague-metropolitan-plan.html</guid><category>Urban Planning</category></item><item><title>Machine Learning Notes</title><link>https://adamnovotnycom.github.io/adamnovotny-com-staging/blog/machine-learning-notes.html</link><description>&lt;h4&gt;1 | Problem framing and experimental design&lt;/h4&gt;
+&lt;/p&gt;</description><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Novotny</dc:creator><pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate><guid>tag:adamnovotnycom.github.io,2026-12-05:/adamnovotny-com-staging/blog/prague-metropolitan-plan.html</guid><category>other</category></item><item><title>Machine Learning Notes</title><link>https://adamnovotnycom.github.io/adamnovotny-com-staging/blog/machine-learning-notes.html</link><description>&lt;h4&gt;1 | Problem framing and experimental design&lt;/h4&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;Specify prediction target, prediction time, decision threshold, intervention, utility and the cost of errors. Classify as regression, ranking, classification, forecasting, clustering, anomaly detection or causal estimation.&lt;/p&gt;
