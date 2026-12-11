@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="Adam Novotny">
-    <meta name="description" content="Linear programming turns a linear objective and linear constraints into a model that can be solved efficiently and interpreted economically. This...">
-    <title>Linear Programming Review | ANotes</title>
+    <meta name="description" content="Linear optimization turns a linear objective and linear constraints into a model that can be solved efficiently and interpreted economically. This...">
+    <title>Optimization Review | ANotes</title>
     <link rel="icon" type="image/png" sizes="32x32" href="https://adamnovotnycom.github.io/adamnovotny-com-staging/theme/images/favicon.png">
 <link rel="canonical" href="https://adamnovotnycom.github.io/adamnovotny-com-staging/blog/linear-programming-review.html">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:regular,bold,italic,thin,light,bolditalic,black,medium&amp;lang=en">
@@ -59,15 +59,15 @@
         <div class="col-md-10">
     
             <div class="blog-post">
-            <h2 class="blog-post-title">Linear Programming Review</h2>
+            <h2 class="blog-post-title">Optimization Review</h2>
             <p class="blog-post-meta" >
                 Published: 2026-12-08
             </p>
-            <p>Linear programming turns a linear objective and linear constraints into a model that can be solved efficiently and interpreted economically. This review follows the ideas from their linear-algebra foundations through formulation, algorithms, duality, and sensitivity analysis.</p>
+            <p>Linear optimization turns a linear objective and linear constraints into a model that can be solved efficiently and interpreted economically. This review follows the ideas from their linear-algebra foundations through formulation, algorithms, duality, and sensitivity analysis.</p>
 <h4>Linear algebra foundations</h4>
 <h5>Vectors, linear combinations, and transformations</h5>
-<p>Watch episodes 1–4 of <a href="https://www.3blue1brown.com/topics/linear-algebra">3Blue1Brown's Essence of Linear Algebra</a>. Focus on the geometric meaning of vectors, span, linear independence, basis, and matrices as linear transformations.</p>
-<p>For a more formal treatment, use the opening lectures from <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-videos/">MIT 18.06 Linear Algebra</a>. Review how systems of equations become matrix equations and how elimination reveals pivots and free variables.</p>
+<p>Episodes 1–4 of <a href="https://www.3blue1brown.com/topics/linear-algebra">3Blue1Brown's Essence of Linear Algebra</a> focus on the geometric meaning of vectors, span, linear independence, basis, and matrices as linear transformations.</p>
+<p>For a more formal treatment, the opening lectures from <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-videos/">MIT 18.06 Linear Algebra</a>. review how systems of equations become matrix equations and how elimination reveals pivots and free variables.</p>
 <h5>Elimination, factorization, and subspaces</h5>
 <p>Use MIT 18.06 Lecture 2, <em>Elimination with matrices</em>, and Lecture 4, <em>Factorization into A = LU</em>, to review Gaussian elimination and LU factorization. Then study MIT's self-contained lesson on <a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/">the four fundamental subspaces</a> for column space, null space, row space, left null space, rank, and orthogonality.</p>
 <p>The key connection to linear programming is feasibility: a system <code>Ax = b</code> can be solved exactly when <code>b</code> belongs to the column space of <code>A</code>.</p>
