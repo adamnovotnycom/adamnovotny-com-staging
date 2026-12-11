@@ -64,41 +64,41 @@
                 Published: 2026-12-08
             </p>
             <p>Linear programming turns a linear objective and linear constraints into a model that can be solved efficiently and interpreted economically. This review follows the ideas from their linear-algebra foundations through formulation, algorithms, duality, and sensitivity analysis.</p>
-<h2>Linear algebra foundations</h2>
-<h3>Vectors, linear combinations, and transformations</h3>
+<h4>Linear algebra foundations</h4>
+<h5>Vectors, linear combinations, and transformations</h5>
 <p>Watch episodes 1–4 of <a href="https://www.3blue1brown.com/topics/linear-algebra">3Blue1Brown's Essence of Linear Algebra</a>. Focus on the geometric meaning of vectors, span, linear independence, basis, and matrices as linear transformations.</p>
 <p>For a more formal treatment, use the opening lectures from <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-videos/">MIT 18.06 Linear Algebra</a>. Review how systems of equations become matrix equations and how elimination reveals pivots and free variables.</p>
-<h3>Elimination, factorization, and subspaces</h3>
+<h5>Elimination, factorization, and subspaces</h5>
 <p>Use MIT 18.06 Lecture 2, <em>Elimination with matrices</em>, and Lecture 4, <em>Factorization into A = LU</em>, to review Gaussian elimination and LU factorization. Then study MIT's self-contained lesson on <a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/">the four fundamental subspaces</a> for column space, null space, row space, left null space, rank, and orthogonality.</p>
 <p>The key connection to linear programming is feasibility: a system <code>Ax = b</code> can be solved exactly when <code>b</code> belongs to the column space of <code>A</code>.</p>
-<h2>Convexity</h2>
+<h4>Convexity</h4>
 <p>The main reference for convexity and later optimization topics is Boyd and Vandenberghe's freely available <a href="https://web.stanford.edu/~boyd/cvxbook/">Convex Optimization</a>.</p>
-<h3>Convex sets and polyhedra</h3>
+<h5>Convex sets and polyhedra</h5>
 <p>Read Chapter 2, Sections 2.1–2.2.4 for affine and convex sets, hyperplanes, halfspaces, and polyhedra. Pay particular attention to how an intersection of halfspaces defines the feasible region of a linear program and how active constraints identify its boundary.</p>
 <p>Boyd's <a href="https://web.stanford.edu/class/ee364a/">EE364A course materials</a> provide lecture slides and additional references for reviewing the same concepts from a course-oriented perspective.</p>
-<h3>Convex functions and global optimality</h3>
+<h5>Convex functions and global optimality</h5>
 <p>Read Chapter 3, Sections 3.1–3.2 for definitions, examples, and operations that preserve convexity. Sections 3.3–3.4 provide a deeper treatment. Focus on why a linear function is both convex and concave and why a local optimum of a convex optimization problem is also global.</p>
-<h2>Linear programming formulation and geometry</h2>
-<h3>Problem forms and transformations</h3>
+<h4>Linear programming formulation and geometry</h4>
+<h5>Problem forms and transformations</h5>
 <p>Read Chapter 4, Sections 4.1–4.3 of <em>Convex Optimization</em>, concentrating on general optimization terminology, convex problems, and linear optimization. Review equality form, inequality form, nonnegative variables, slack variables, and the representation of a free variable as the difference of two nonnegative variables.</p>
 <p>For an LP-focused treatment, use <a href="https://ocw.mit.edu/courses/6-251j-introduction-to-mathematical-programming-fall-2009/pages/lecture-notes/">MIT 6.251 Introduction to Mathematical Programming</a>. Lecture 1 introduces formulations, while Lectures 16–17 cover network-flow models. The diet, transportation, and maximum-flow models illustrate how objectives, constraints, bounds, and units encode real decisions.</p>
-<h3>Polyhedra and basic feasible solutions</h3>
+<h5>Polyhedra and basic feasible solutions</h5>
 <p>Review MIT 6.251 Lectures 2–4 for polyhedral geometry, extreme points, and basic feasible solutions. Focus on the correspondence between vertices of a feasible polyhedron and basic feasible solutions, the role of active constraints, and the meaning of degeneracy.</p>
-<h2>The simplex method</h2>
+<h4>The simplex method</h4>
 <p>Read MIT 6.251 Lectures 5–6 for the simplex method and its tableau representation. Review how a basis determines a vertex, how entering and leaving variables select an adjacent vertex, how reduced costs indicate improvement, and how degeneracy or unboundedness appears in the algorithm.</p>
 <p>The <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html"><code>scipy.optimize.linprog</code> documentation</a> explains how these models are represented in a modern solver. Use it to review SciPy's minimization convention, inequality and equality matrices, variable bounds, solver status, residuals, and the HiGHS methods.</p>
-<h2>Duality and optimality</h2>
+<h4>Duality and optimality</h4>
 <p>Duality is the conceptual center of linear programming: dual variables place values on constraints, weak duality supplies bounds, and strong duality connects optimal primal and dual values.</p>
-<h3>Constructing the dual</h3>
+<h5>Constructing the dual</h5>
 <p>Read MIT 6.251 Lectures 9–10 to review how a dual problem is derived and how primal constraint types determine dual-variable signs. Focus on the interpretation of dual variables as prices and on the fact that every dual-feasible solution provides a bound on the primal objective.</p>
-<h3>Strong duality and complementary slackness</h3>
+<h5>Strong duality and complementary slackness</h5>
 <p>Read MIT 6.251 Lecture 11 and Chapter 5, Sections 5.1–5.3 of <em>Convex Optimization</em>. Distinguish weak duality from strong duality, and review how complementary slackness relates inactive constraints on one side to variables on the other.</p>
-<h3>KKT conditions and certificates</h3>
+<h5>KKT conditions and certificates</h5>
 <p>Read Chapter 5, Section 5.5 of <em>Convex Optimization</em> for the Karush–Kuhn–Tucker conditions. For linear programs, focus on primal feasibility, dual feasibility, stationarity, and complementary slackness, and on how a matching primal-dual pair certifies optimality independently of the algorithm used to find it.</p>
-<h2>Sensitivity analysis</h2>
+<h4>Sensitivity analysis</h4>
 <p>Read Chapter 5, Section 5.6 of <em>Convex Optimization</em> for perturbation and sensitivity analysis. Review shadow prices as local changes in the optimal value caused by changes in constraint bounds, and reduced costs as measures associated with variables at their bounds.</p>
 <p>Return to the <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.OptimizeResult.html"><code>scipy.optimize.linprog</code> result documentation</a> for the solver's residual and marginal fields. Note the sign convention when interpreting marginals from a minimization model that represents a maximization problem.</p>
-<h2>Interior-point methods</h2>
+<h4>Interior-point methods</h4>
 <p>Read MIT 6.251 Lecture 20 and the introduction to Chapter 11 of <em>Convex Optimization</em>. Focus on the high-level idea: a barrier discourages iterates from reaching inequality boundaries, a sequence of barrier problems traces a central path, and progressively reducing the barrier parameter approaches the constrained solution.</p>
             </div>
     
