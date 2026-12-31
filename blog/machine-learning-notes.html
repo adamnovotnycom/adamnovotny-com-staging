@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="Adam Novotny">
-    <meta name="description" content="1 | Problem framing and experimental design Specify prediction target, prediction time, decision threshold, intervention, utility and the cost of...">
+    <meta name="description" content="1 | Problem framing and experimental design Specify prediction target, prediction time, decision threshold, utility and the cost of errors....">
 <meta name="robots" content="noindex, nofollow">    <title>Machine Learning Notes | ANotes</title>
     <link rel="icon" type="image/png" sizes="32x32" href="https://adamnovotnycom.github.io/adamnovotny-com-staging/theme/images/favicon.png">
 <link rel="canonical" href="https://adamnovotnycom.github.io/adamnovotny-com-staging/blog/machine-learning-notes.html">
@@ -66,7 +66,7 @@
             <h4>1 | Problem framing and experimental design</h4>
 <ul>
 <li>
-<p>Specify prediction target, prediction time, decision threshold, intervention, utility and the cost of errors. Classify as regression, ranking, classification, forecasting, clustering, anomaly detection or causal estimation.</p>
+<p>Specify prediction target, prediction time, decision threshold, utility and the cost of errors. Classify as regression, ranking, classification, forecasting, clustering, anomaly detection or causal estimation.</p>
 </li>
 <li>
 <p>Choose a meaningful minimum baseline: majority class, mean/median, seasonal naive, last value, simple rule, or regularized linear model. Define the business metric separately from the surrogate training loss.</p>
@@ -98,17 +98,17 @@
 <tbody>
 <tr>
 <td>Missing values</td>
-<td>Determine MCAR/MAR/MNAR; add indicators where useful; median/most-frequent/KNN/model-based imputation; native missing splits for capable trees.</td>
-<td>Imputers fit on training fold only; missingness may be informative or policy-driven.</td>
+<td>Median/most-frequent/KNN/model-based imputation; native missing splits for capable trees.</td>
+<td>Imputers fit on training fold only. Imputation may be informative or policy-driven.</td>
 </tr>
 <tr>
 <td>Numerical scales / outliers</td>
-<td>StandardScaler for penalized linear, SVM, KNN and PCA; robust scaler/transform for heavy tails; quantile/power transform as justified.</td>
+<td>StandardScaler for penalized linear, SVM, KNN and PCA.</td>
 <td>Do not scale entire dataset pre-split; tree models usually do not need scaling.</td>
 </tr>
 <tr>
 <td>Categorical</td>
-<td>One-hot for low cardinality; explicit ordinal only if meaningful; native categorical boosting; cross-fitted target encoding; hashing for huge vocabularies.</td>
+<td>One-hot for low cardinality; explicit ordinal only if meaningful; hashing for huge vocabularies.</td>
 <td>Rare/unseen categories; target leakage; uncontrolled cardinality and memory.</td>
 </tr>
 <tr>
